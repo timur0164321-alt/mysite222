@@ -1,0 +1,344 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+    <section class="blog-post-detail" style="color: #fff;">
+        <div class="container blog-post-detail__container">
+            <article class="blog-post-detail__article">
+                <h1 class="blog-post-title">{{ post.title }}</h1>
+
+                {% if post.short_description %}
+                    <p class="blog-post-subtitle">{{ post.short_description }}</p>
+                {% endif %}
+
+                <div class="blog-post-meta">
+                    {% if post.tags.exists %}
+                        {% for tag in post.tags.all %}
+                            <a
+                                    href="{% url 'blog_list' %}?tag={{ tag.name|urlencode }}"
+                                    class="blog-post-tag"
+                            >#{{ tag.name }}</a>
+                        {% endfor %}
+                    {% endif %}
+                    <span class="blog-post-date"><img src="{% static 'images/post/calendar.svg' %}"
+                                                      alt="Календарь"
+                                                      class="icon-small"> {{ post.published_at|date:"d.m.Y" }}</span>
+                    <span class="blog-post-author"><img src="{% static 'images/post/author.svg' %}"
+                                                        alt="Автор"
+                                                        class="icon-small"> {{ post.author.username }}</span>
+                </div>
+
+                {% if post.image %}
+                    <div class="blog-post-image">
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                    </div>
+                {% endif %}
+
+                <div class="blog-post-body">
+                    {{ post.full_description|safe }}
+                </div>
+            </article>
+
+            <div style="display: flex; justify-content: center;">
+                <div class="sort-form" id="share-form" style="align-self: center;">
+                    <button
+                            type="button"
+                            class="btn-card btn-card--blue sort-button"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            aria-label="Поделиться"
+                    >
+                        <img src="{% static 'images/post/share.svg' %}" alt="">
+                        <span>Поделиться</span>
+                    </button>
+                    <div class="sort-dropdown hidden">
+                        <button type="button" data-share="vk" class="sort-dropdown__item" style="white-space: nowrap;">
+                            <svg class="svg-inline" aria-hidden="true" focusable="false" data-prefix="fab"
+                                 data-icon="vk" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                 data-fa-i2svg="">
+                                <path fill="currentColor"
+                                      d="M31.4907 63.4907C0 94.9813 0 145.671 0 247.04V264.96C0 366.329 0 417.019 31.4907 448.509C62.9813 480 113.671 480 215.04 480H232.96C334.329 480 385.019 480 416.509 448.509C448 417.019 448 366.329 448 264.96V247.04C448 145.671 448 94.9813 416.509 63.4907C385.019 32 334.329 32 232.96 32H215.04C113.671 32 62.9813 32 31.4907 63.4907ZM75.6 168.267H126.747C128.427 253.76 166.133 289.973 196 297.44V168.267H244.16V242C273.653 238.827 304.64 205.227 315.093 168.267H363.253C359.313 187.435 351.46 205.583 340.186 221.579C328.913 237.574 314.461 251.071 297.733 261.227C316.41 270.499 332.907 283.63 346.132 299.751C359.357 315.873 369.01 334.618 374.453 354.747H321.44C316.555 337.262 306.614 321.61 292.865 309.754C279.117 297.899 262.173 290.368 244.16 288.107V354.747H238.373C136.267 354.747 78.0267 284.747 75.6 168.267Z"></path>
+                            </svg>
+                            ВКонтакте
+                        </button>
+                        <button type="button" data-share="telegram" class="sort-dropdown__item"
+                                style="white-space: nowrap;">
+                            <svg class="svg-inline" aria-hidden="true" focusable="false" data-prefix="fab"
+                                 data-icon="telegram" role="img" xmlns="http://www.w3.org/2000/svg"
+                                 viewBox="0 0 496 512" data-fa-i2svg="">
+                                <path fill="currentColor"
+                                      d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"></path>
+                            </svg>
+                            Telegram
+                        </button>
+                        <button type="button" data-share="copy" class="sort-dropdown__item"
+                                style="white-space: nowrap;">
+                            <svg class="svg-inline" aria-hidden="true" focusable="false" data-prefix="fas"
+                                 data-icon="copy" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
+                                 data-fa-i2svg="">
+                                <path fill="currentColor"
+                                      d="M208 0L332.1 0c12.7 0 24.9 5.1 33.9 14.1l67.9 67.9c9 9 14.1 21.2 14.1 33.9L448 336c0 26.5-21.5 48-48 48l-192 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48zM48 128l80 0 0 64-64 0 0 256 192 0 0-32 64 0 0 48c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 176c0-26.5 21.5-48 48-48z"></path>
+                            </svg>
+                            Копировать ссылку
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <section id="comments-section" class="news-comments">
+                <h3 id="comments">Комментарии</h3>
+
+                {% if user.is_authenticated %}
+                    <div id="comment-form-block">
+                        <form
+                                method="post"
+                                action=""
+                                id="comment-form"
+                        >
+                            {% csrf_token %}
+                            {{ comment_form.text }}
+                            <button type="submit">Оставить комментарий</button>
+                        </form>
+                    </div>
+                {% else %}
+                    <p>
+                        <a href="{% url 'login' %}">Войдите</a> чтобы оставить комментарий.
+                    </p>
+                {% endif %}
+
+                <div id="comments-list">
+                    {% include 'blog/partials/comments_list.html' with comments=comments %}
+                </div>
+
+                <button id="load-more-comments" class="post-other-btn" style="display: none;">
+                    Показать ещё
+                </button>
+
+                <div
+                        id="comments-pagination-data"
+                        data-page="1"
+                        data-num-pages="{{ comments_num_pages }}"
+                        data-slug="{{ post.slug }}"
+                ></div>
+            </section>
+
+            {% if recommended_posts %}
+                <section class="latest-news blog-post-recommend">
+                    <div class="latest-news__container">
+                        <h3 class="latest-news__title">Рекомендуем прочитать</h3>
+                        <div class="hero-block__cards">
+                            {% for item in recommended_posts %}
+                                <div class="card hero-block__card">
+                                    <div class="card-img-block hero-block__card-img-block">
+                                        {% if item.image %}
+                                            <img
+                                                    src="{{ item.image.url }}"
+                                                    alt="{{ item.title }}"
+                                                    class="card-img hero-block__card-img"
+                                            >
+                                        {% else %}
+                                            <div class="card-img hero-block__card-img"></div>
+                                        {% endif %}
+                                        {% include 'blog/partials/like_button.html' with post=item %}
+                                    </div>
+
+                                    <div class="card-content hero-block__card-content">
+                                        <div class="card-tags hero-block__card-tags">
+                                            {% if item.tags.exists %}
+                                                {% for tag in item.tags.all %}
+                                                    <a
+                                                            href="{% url 'blog_list' %}?tag={{ tag.name|urlencode }}"
+                                                            class="card-tag-link hero-block__card-tag-link"
+                                                    >
+                                                        #{{ tag.name }}
+                                                    </a>
+                                                {% endfor %}
+                                            {% endif %}
+                                        </div>
+
+                                        <h4 class="card-title hero-block__card-title">
+                                            {{ item.title }}
+                                        </h4>
+
+                                        <p class="card-descr hero-block__card-descr">
+                                            {{ item.short_description|truncatewords:15 }}
+                                        </p>
+
+                                        <a
+                                                href="{% url 'blog_detail' item.slug %}"
+                                                class="btn-card btn-card--orange hero-block__card-link"
+                                        >
+                                            <img src="{% static 'images/Frame (1).svg' %}" alt="">
+                                            Читать подробнее
+                                        </a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </section>
+            {% endif %}
+
+        </div>
+    </section>
+{% endblock %}
+
+{% block js_script %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const commentsList = document.getElementById('comments-list');
+            const paginationData = document.getElementById('comments-pagination-data');
+            const loadMoreBtn = document.getElementById('load-more-comments');
+
+            if (!commentsList || !paginationData) return;
+
+            let currentPage = parseInt(paginationData.dataset.page, 10);
+            const numPages = parseInt(paginationData.dataset.numPages, 10);
+            const slug = paginationData.dataset.slug;
+
+            function loadNextComments() {
+                if (currentPage >= numPages) {
+                    if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+                    return;
+                }
+                const nextPage = currentPage + 1;
+                const url = `{% url 'blog_post_load_comments' post.slug %}?page=` + nextPage;
+
+                fetch(url, {
+                    headers: {'X-Requested-With': 'XMLHttpRequest'}
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.html) {
+                            const tempDiv = document.createElement('div');
+                            tempDiv.innerHTML = data.html;
+                            while (tempDiv.firstChild) {
+                                commentsList.appendChild(tempDiv.firstChild);
+                            }
+                            currentPage = nextPage;
+                            if (currentPage >= numPages && loadMoreBtn) {
+                                loadMoreBtn.style.display = 'none';
+                            }
+                            observeLastComment();
+                        }
+                    })
+                    .catch(err => console.error('Ошибка при подгрузке комментариев:', err));
+            }
+
+            let observer;
+            let intersectionTriggered = false;
+
+            if ('IntersectionObserver' in window) {
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px 0px 200px 0px',
+                    threshold: 0
+                };
+
+                observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            intersectionTriggered = true;
+                            loadNextComments();
+                        }
+                    });
+                }, observerOptions);
+            }
+
+            function observeLastComment() {
+                if (!observer) return;
+                observer.disconnect();
+                const allComments = commentsList.querySelectorAll('.comment-item');
+                if (allComments.length === 0) return;
+                const lastComment = allComments[allComments.length - 1];
+                observer.observe(lastComment);
+            }
+
+            setTimeout(() => {
+                if (!intersectionTriggered) {
+                    if (currentPage < numPages && loadMoreBtn) {
+                        loadMoreBtn.style.display = 'block';
+                    }
+                }
+            }, 3000);
+
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function () {
+                    loadMoreBtn.style.display = 'none';
+                    loadNextComments();
+                });
+            }
+
+            if (observer) {
+                observeLastComment();
+            } else {
+                if (currentPage < numPages && loadMoreBtn) {
+                    loadMoreBtn.style.display = 'block';
+                }
+            }
+
+            const textarea = document.querySelector('#comment-form textarea');
+            if (textarea) {
+                function autoResize() {
+                    this.style.height = 'auto';
+                    this.style.height = this.scrollHeight + 'px';
+                }
+
+                autoResize.call(textarea);
+                textarea.addEventListener('input', autoResize);
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const shareForm = document.getElementById('share-form');
+            const toggleButton = shareForm.querySelector('.sort-button');
+            const shareDropdown = shareForm.querySelector('.sort-dropdown');
+            const items = shareDropdown.querySelectorAll('.sort-dropdown__item');
+
+            toggleButton.addEventListener('click', function (e) {
+                e.preventDefault();
+                const isOpen = shareDropdown.classList.toggle('hidden');
+                toggleButton.setAttribute('aria-expanded', isOpen);
+            });
+
+            items.forEach(function (item) {
+                item.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const action = this.dataset.share;
+                    const url = encodeURIComponent(window.location.href);
+                    const title = encodeURIComponent(document.title);
+                    let shareUrl;
+
+                    switch (action) {
+                        case 'vk':
+                            shareUrl = `https://vk.com/share.php?url=${url}`;
+                            break;
+                        case 'telegram':
+                            shareUrl = `https://t.me/share/url?url=${url}&text=${title}`;
+                            break;
+                        case 'copy':
+                            navigator.clipboard.writeText(window.location.href)
+                                .catch(() => alert('Не удалось скопировать ссылку'));
+                            break;
+                    }
+
+                    if (shareUrl) {
+                        window.open(shareUrl, '_blank', 'width=600,height=400');
+                    }
+
+                    shareDropdown.classList.add('hidden');
+                    toggleButton.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!shareForm.contains(e.target)) {
+                    shareDropdown.classList.add('hidden');
+                    toggleButton.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+{% endblock %}

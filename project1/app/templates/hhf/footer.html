@@ -1,0 +1,58 @@
+{% load static %}
+
+
+<footer class="footer">
+    <div class="container footer__container">
+        <div class="footer__content">
+            <div class="footer__col footer__col--logo">
+                <a href="{% url 'home' %}" class="header__logo-link">
+                    <img src="{% static 'images/logo.png' %}" alt="RaftLab" class="footer__logo"/>
+                </a>
+                <p>Тукаев Тимур Ильшатович</p>
+                <div class="footer__socials">
+                    <a href="#"><img src="{% static 'images/white.svg' %}" alt="Telegram"/></a>
+                    <a href="#"><img src="{% static 'images/фыв.svg' %}" alt="VK"/></a>
+                </div>
+            </div>
+
+            <div class="footer__group">
+                <div class="footer__col">
+                    <h4>Меню</h4>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Главная</a></li>
+                        <li><a href="{% url 'blog_list' %}">Статьи</a></li>
+                        <li><a href="{% url 'news_list' %}">Новости</a></li>
+                        <li><a href="{% if user.is_authenticated %}
+                            {% url 'dashboard:user_info' %}{% else %}
+                            {% url 'login' %}
+                            {% endif %}">Личный кабинет</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__col">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">Публичная оферта</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Сотрудничество</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__col">
+                    <h4>Контакты</h4>
+                    <ul class="footer__contacts">
+                        <li><span>📍</span> <a
+                                href="https://yandex.com/maps/213/moscow/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                        >г. Москва</a></li>
+                        <li><span>📞</span> <a href="tel:89160945472">8 (916) 094-54-72</a></li>
+                        <li><a href="mailto:1132232884@pfur.ru">1132232884@pfur.ru</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__bottom">Все права защищены</div>
+    </div>
+</footer>
